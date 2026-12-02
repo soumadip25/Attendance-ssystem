@@ -43,7 +43,8 @@ body {
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; border: none; background: none; }
 .hidden { display: none !important; }
-.mono-figure { font-family: var(--font-mono); font-feature-settings: "tnum"; }
+.mono-figure { font-family: var(--font-mono); 
+    font-feature-settings: "tnum"; }
 
 /* Interactive focus ring */
 :focus-visible {
@@ -256,14 +257,47 @@ button { cursor: pointer; border: none; background: none; }
     font-weight: 600;
 }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; }
-.status-indicator.safe, .status-pill.safe { background: var(--safe-bg); border: 1px solid var(--safe-border); color: var(--safe-text); }
-.status-indicator.safe .status-dot, .status-pill.safe .status-dot { background: var(--safe); }
-.status-indicator.warning, .status-pill.warning { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); }
-.status-indicator.warning .status-dot, .status-pill.warning .status-dot { background: var(--warn); }
-.status-indicator.danger, .status-pill.danger { background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger-text); }
-.status-indicator.danger .status-dot, .status-pill.danger .status-dot { background: var(--danger); }
-.status-indicator.neutral, .status-pill.neutral { background: var(--surface-raised); border: 1px solid var(--border); color: var(--text-muted); }
-.status-indicator.neutral .status-dot, .status-pill.neutral .status-dot { background: var(--text-muted); }
+/* Colored statuses stay borderless; neutral indicators keep a neutral outline. */
+.status-indicator.safe,
+.status-pill.safe {
+    background: var(--safe-bg);
+    color: var(--safe-text);
+}
+.status-indicator.safe .status-dot,
+.status-pill.safe .status-dot {
+    background: var(--safe);
+}
+.status-indicator.warning,
+.status-pill.warning {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+}
+.status-indicator.warning .status-dot,
+.status-pill.warning .status-dot {
+    background: var(--warn);
+}
+.status-indicator.danger,
+.status-pill.danger {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+}
+.status-indicator.danger .status-dot,
+.status-pill.danger .status-dot {
+    background: var(--danger);
+}
+.status-indicator.neutral {
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+}
+.status-pill.neutral {
+    background: var(--surface-raised);
+    color: var(--text-muted);
+}
+.status-indicator.neutral .status-dot,
+.status-pill.neutral .status-dot {
+    background: var(--text-muted);
+}
 
 .metrics-row { display: flex; align-items: center; gap: 16px; }
 .metric-cell { display: flex; flex-direction: column; }
