@@ -1,44 +1,48 @@
 /**
- * PCE F Division • Attendance Tracker
+ * SY ECS B Division • Attendance Tracker
  * Author: Soumadip Samanta
  * Ponytail: Native platform features, HTML5 <dialog>, standard Math, zero bloat
  */
 
 const STUDENT_DB = {
-    "601": "Neha Sali", "602": "Soumadip Samanta", "603": "Sandesh Shinde",
-    "604": "Sarang Sabu", "605": "Sarthak Kane", "606": "Sayali Popat",
-    "607": "Alvina Sayyed", "608": "Shambhavi Pandey", "609": "Om Shastri",
-    "610": "Shaurya Pratap", "611": "Vinayak Shedge", "612": "Piyush Shelke",
-    "613": "Shashank Shenoy", "614": "Shainy Shetty", "615": "Shikha Sajeev",
-    "616": "Riddhi Shinde", "617": "Vidhi Shinde", "618": "Krushna Shirsath",
-    "619": "Shreya Satish", "620": "Shreyas Taywade", "621": "Shashank Shukla",
-    "622": "Siddhi Krishna", "623": "Sakshi Singh", "624": "Shivam Singh",
-    "625": "Tanmay Singh", "626": "Sai Sircilla", "627": "Pranav Sodave",
-    "628": "Tanmay Solanke", "629": "Gayatri Sonalkar", "630": "Aarushi Sonawane",
-    "631": "Manisha Sule", "632": "Jay Surve", "633": "Roshan Suryawanshi",
-    "634": "Tanaya Sachin", "635": "Aryan Tare", "636": "Eshaa Tatuskar",
-    "637": "Tej Sunil", "638": "Darshi Thanatharey", "639": "Sanskar Thombre",
-    "640": "Sahiruday Tirakala", "641": "Shrishti Tripathi", "642": "Niranjan Tupe",
-    "643": "Saood Turk", "644": "Shivam Ule", "645": "Bhoomi Upadhyay",
-    "646": "Umair Usmani", "647": "Tanmay Vaidya", "648": "Vaishnav Krishnamurthy",
-    "649": "Vaishnav Kumar", "650": "Vaishnavi Rajendra", "651": "Varun Srivastava",
-    "652": "Shubham Verma", "653": "Vinay Sharanabasappa", "654": "Alok Vishwakarma",
-    "655": "Ritesh Vishwakarma", "656": "Vishwanath", "657": "Kunal Wadkar",
-    "658": "Animesh Wagh", "659": "Manavsi Wagh", "660": "Bhavesh Wani",
-    "661": "Goraksha Yash", "662": "Ankit Yedekar"
+    "ECSB301": "Ashmit Nair", "ECSB302": "Neha Nair", "ECSB303": "Rohith Nair",
+    "ECSB304": "Vimal Nair", "ECSB305": "Shravani Narvekar", "ECSB306": "Deepak Pandit",
+    "ECSB307": "Piyush Patil", "ECSB308": "Tanaya Patil", "ECSB309": "Vrushali Patil",
+    "ECSB310": "Harshada Pawar", "ECSB311": "Samruddhi Pawar", "ECSB312": "Nidhi Pawashe",
+    "ECSB313": "Vaishnavi Phawade", "ECSB314": "Bhakti Pophale", "ECSB315": "Yash Pukale",
+    "ECSB316": "Ayush Rajbhar",     "ECSB317": "Kunal Rajput", "ECSB318": "Eishita Rananavare",
+    "ECSB319": "Samarth Ratnaparkhi", "ECSB320": "Arvindkumar Rotangan", "ECSB321": "Siddhant Sahani",
+    "ECSB322": "Soumadip Samanta", "ECSB323": "Sabu Sarang", "ECSB324": "Deep Sarkar",
+    "ECSB325": "Manoj Sawant", "ECSB326": "Om Shastri", "ECSB327": "Shashank Shenoy",
+    "ECSB328": "Shainy Shetty", "ECSB329": "Sajeev Shikha", "ECSB330": "Sandesh Shinde",
+    "ECSB331": "Vidhi Shinde", "ECSB332": "Sakshi Singh", "ECSB333": "Shaurya Singh",
+    "ECSB334": "Shivam Singh", "ECSB335": "Sai Siricilla", "ECSB336": "Pranav Sodaye",
+    "ECSB337": "Aaryush Sonawane", "ECSB338": "Varun Srivastava", "ECSB339": "Jay Survase",
+    "ECSB340": "Vishwanath Tagalpallewar", "ECSB341": "Nishit Taksande", "ECSB342": "Eesha Tatuskar",
+    "ECSB343": "Shreyas Taywade", "ECSB344": "Chirayu Telange", "ECSB345": "Darsh Thantharatey",
+    "ECSB346": "Saihruday Tirakala", "ECSB347": "Shrishti Tripathi", "ECSB348": "Niranjan Tupe",
+    "ECSB349": "Saood Turk", "ECSB350": "Shivam Ule", "ECSB351": "Bhoomi Upadhyay",
+    "ECSB352": "Umair Usmani", "ECSB353": "Kunal Wadkar", "ECSB354": "Animesh Wagh",
+    "ECSB355": "Manasvi Wagh", "ECSB356": "Manas Waghulde", "ECSB357": "Bhavesh Wani",
+    "ECSB358": "Kant Laxmi", "ECSB359": "Piyush Manjulkar", "ECSB360": "Atharva Mhaske",
+    "ECSB361": "Srishti Mishra", "ECSB362": "Sanchita Mohite", "ECSB363": "Ketan Mongarkar",
+    "ECSB364": "Harsh More", "ECSB365": "Keshav Nage", "ECSB366": "Malhar Naik"
 };
 
 const DEFAULT_SUBJECTS = [
-    { id: 1, name: "Mathematics", present: 0, total: 0, history: [] },
-    { id: 2, name: "DSA", present: 0, total: 0, history: [] },
-    { id: 3, name: "AEC", present: 0, total: 0, history: [] },
-    { id: 4, name: "HVSE", present: 0, total: 0, history: [] },
-    { id: 5, name: "DBMS", present: 0, total: 0, history: [] },
-    { id: 6, name: "PFM", present: 0, total: 0, history: [] },
+    { id: 1, name: "Mathematics-4", present: 0, total: 0, history: [] },
+    { id: 2, name: "AOA", present: 0, total: 0, history: [] },
+    { id: 3, name: "MPMC", present: 0, total: 0, history: [] },
+    { id: 4, name: "SSOS", present: 0, total: 0, history: [] },
+    { id: 5, name: "BVLSI", present: 0, total: 0, history: [] },
+    { id: 6, name: "ENTREPRENEURSHIP", present: 0, total: 0, history: [] },
     { id: 7, name: "Maths Tutorial", present: 0, total: 0, history: [] },
-    { id: 8, name: "DSA Practical", present: 0, total: 0, history: [] },
-    { id: 9, name: "DC Practical", present: 0, total: 0, history: [] },
-    { id: 10, name: "DC SD", present: 0, total: 0, history: [] }
+    { id: 8, name: "AOA Practical", present: 0, total: 0, history: [] },
+    { id: 9, name: "MPMC Practical", present: 0, total: 0, history: [] },
+    { id: 10, name: "SSOS PRACTICAL", present: 0, total: 0, history: [] },
+    { id: 11, name: "Python lab", present: 0, total: 0, history: [] },
+    { id: 12, name: "BVLSI PRACTICAL", present: 0, total: 0, history: [] }
+    
 ];
 
 const state = {
@@ -150,13 +154,14 @@ function setupAuth() {
 
     form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const roll = rollInput.value.trim();
+        const input = rollInput.value.trim().toUpperCase().replace(/\s+/g, '');
+        const roll = /^\d{3}$/.test(input) ? `ECSB${input}` : input;
         if (STUDENT_DB[roll]) {
             login(roll, true);
         } else {
             errorText.textContent = roll.length > 0
-                ? `Roll #${roll} not found in Division F`
-                : "Enter a valid 3-digit roll number (601–662)";
+                ? `Roll #${roll} not found in Division B`
+                : "Enter a valid roll number (ECSB301–ECSB366)";
             errorBox.classList.remove('hidden');
             rollInput.focus();
         }
